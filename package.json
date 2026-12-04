@@ -1,0 +1,12 @@
+{
+  "name": "weave",
+  "version": "0.1.0",
+  "description": "Éditeur de texte collaboratif en temps réel, basé sur un CRDT, sans dépendance",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test"
+  }
+}

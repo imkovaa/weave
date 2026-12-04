@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>weave</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href="/" aria-label="Accueil">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7c3 0 3 10 6 10s3-10 6-10 3 10 6 10" /></svg>
+        weave
+      </a>
+      <div class="doc-title" id="doc-title" hidden></div>
+      <div class="spacer"></div>
+      <div class="peers" id="peers"></div>
+      <span class="status" id="status" hidden></span>
+      <button class="ghost" id="offline" type="button" hidden title="Couper le réseau pour tester l'édition hors ligne">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01" /></svg>
+        <span>Passer hors ligne</span>
+      </button>
+      <button class="ghost" id="replay-toggle" type="button" hidden title="Rejouer l'historique">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2" /></svg>
+        <span>Historique</span>
+      </button>
+      <button class="me" id="me" type="button" title="Changer de nom"></button>
+    </header>
+
+    <main id="home" class="home" hidden>
+      <section class="hero">
+        <h1>Écrire à plusieurs, même hors ligne.</h1>
+        <p>
+          Chaque frappe est une opération d'un CRDT : les copies du document convergent toujours,
+          quel que soit l'ordre d'arrivée des modifications. Ouvrez un document dans deux onglets pour essayer.
+        </p>
+        <form id="new-doc" class="new-doc">
+          <input id="new-name" name="name" pattern="[\w\-]{1,64}" maxlength="64" required aria-label="Nom du document" />
+          <button type="submit">Ouvrir</button>
+        </form>
+      </section>
+      <section>
+        <h2>Documents</h2>
+        <ul id="doc-list" class="doc-list"></ul>
+      </section>
+    </main>
+
+    <main id="editor-view" class="editor-view" hidden>
+      <div class="editor" id="editor">
+        <div class="overlay" id="overlay" aria-hidden="true"></div>
+        <textarea id="text" spellcheck="false" autocomplete="off" aria-label="Contenu du document"></textarea>
+      </div>
+      <div class="replay" id="replay" hidden>
+        <input type="range" id="replay-range" min="0" value="0" aria-label="Position dans l'historique" />
+        <span id="replay-label"></span>
+        <button class="ghost" id="replay-play" type="button">Lecture</button>
+      </div>
+      <footer class="stats" id="stats"></footer>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
